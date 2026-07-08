@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+        "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+        "https://hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+        <session-factory>
+                <!--        database connection-->
+                <property name="hibernate.connection.driver_class">com.mysql.cj.jdbc.Driver</property>
+                <property name="hibernate.connection.url">jdbc:mysql://localhost:3306/Ticket_System?createDatabaseIfNotExist=true</property>
+                <property name="hibernate.connection.username">collins</property>
+                <property name="hibernate.connection.password">StrongPassword123!</property>
+
+                <!--        mysql dialect-->
+                <property name="hibernate.dialect">org.hibernate.dialect.MySQLDialect</property>
+
+                <!--        Development only-->
+                <property name="hibernate.hbm2ddl.auto">update</property>
+                <!--        show SQL-->
+                <property name="hibernate.show_sql">true</property>
+                <property name="hibernate.format_sql">true</property>
+                <property name="hibernate.highlight_sql">true</property>
+                <!--        statistics-->
+                <property name="hibernate.generate_statistics">true</property>
+                <!--        register entities-->
+                <mapping class="org.example.entity.Ticket"/>
+
+        </session-factory>
+</hibernate-configuration>
